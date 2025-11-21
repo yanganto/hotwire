@@ -347,7 +347,7 @@ impl CustomStreamsStore for HttpStreamsStore {
     }
 
     fn finish_stream(&mut self, stream_id: TcpStreamId) -> Result<(), String> {
-        let mut stream = self
+        let stream = self
             .streams
             .get_mut(&stream_id)
             .ok_or("No data for stream")?;
@@ -888,7 +888,7 @@ pub struct HttpRequestResponseData {
 }
 
 impl HttpRequestResponseData {
-    pub fn body_as_str(&self) -> Option<Cow<str>> {
+    pub fn body_as_str(&self) -> Option<Cow<'_, str>> {
         match (&self.body, &self.content_encoding) {
             (HttpBody::Text(s), _) => Some(Cow::Borrowed(s)), // tshark will do some decoding for us... could have text even if the encoding is gzip
             (HttpBody::Binary(bytes), ContentEncoding::Brotli) => {

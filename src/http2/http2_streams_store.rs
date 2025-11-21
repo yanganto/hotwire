@@ -201,7 +201,7 @@ impl CustomStreamsStore for Http2StreamsStore {
 
     fn finish_stream(&mut self, stream_id: TcpStreamId) -> Result<(), String> {
         // flush all the incomplete messages as best we can
-        let mut stream = self
+        let stream = self
             .streams
             .get_mut(&stream_id)
             .ok_or("No data for stream")?;

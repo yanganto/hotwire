@@ -201,7 +201,7 @@ pub fn try_wait_has_exited(child: &mut Child) -> bool {
     matches!(child.try_wait(), Ok(Some(s)) if s.code().is_some() || s.signal().is_some())
 }
 
-pub fn get_tcpdump_params(fifo_path: &Path) -> Vec<Cow<str>> {
+pub fn get_tcpdump_params(fifo_path: &Path) -> Vec<Cow<'_, str>> {
     let mut tcpdump_params: Vec<Cow<str>> = [
         "tcpdump",
         "-ni",

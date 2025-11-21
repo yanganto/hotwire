@@ -954,7 +954,7 @@ impl Widget for Win {
                 && c.port == client_server_info.server_port
                 && c.ip == client_server_info.server_ip
         }) {
-            let mut card = self.model.comm_target_cards.get_mut(card_idx).unwrap();
+            let card = self.model.comm_target_cards.get_mut(card_idx).unwrap();
             // update existing card
             if session_change_type == SessionChangeType::NewSession {
                 card.increase_incoming_session_count();

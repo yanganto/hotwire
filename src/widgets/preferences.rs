@@ -8,7 +8,7 @@ use relm_derive::{widget, Msg};
 #[derive(Msg)]
 pub enum Msg {
     DarkThemeToggled(bool),
-    CustomTcpDumpBufferSizeToggled(bool),
+    CustomTcpDumpBufferSizeToggled,
     CustomTcpDumpBufferSizeValueChanged,
     TcpdumpUsePkexecChanged(bool),
 }
@@ -61,7 +61,7 @@ impl Widget for Preferences {
                 self.model.prefer_dark_theme = t;
                 self.get_config().save_config(&self.widgets.prefs_window);
             }
-            Msg::CustomTcpDumpBufferSizeToggled(_) | Msg::CustomTcpDumpBufferSizeValueChanged => {
+            Msg::CustomTcpDumpBufferSizeToggled | Msg::CustomTcpDumpBufferSizeValueChanged => {
                 self.model.custom_tcpdump_buffer_size_kib =
                     if self.widgets.tcpdump_buf_size_cb.is_active() {
                         Some(self.widgets.tcpdump_buf_size_spinner.value() as usize)
@@ -108,7 +108,7 @@ impl Widget for Preferences {
                     gtk::CheckButton {
                         label: "Custom tcpdump buffer size (KiB)",
                         active: self.model.custom_tcpdump_buffer_size_kib.is_some(),
-                        toggled(t) => Msg::CustomTcpDumpBufferSizeToggled(t.is_active()),
+                        toggled(_) => Msg::CustomTcpDumpBufferSizeToggled,
                     },
                     #[name="tcpdump_buf_size_spinner"]
                     gtk::SpinButton {

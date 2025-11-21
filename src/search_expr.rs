@@ -33,7 +33,7 @@ pub enum SearchCriteria {
 }
 
 impl SearchCriteria {
-    pub fn display_val(&self) -> Cow<str> {
+    pub fn display_val(&self) -> Cow<'_, str> {
         match &self {
             SearchCriteria::Contains(s) => Cow::Borrowed(s),
             SearchCriteria::GreaterThan(val, dec) => {
